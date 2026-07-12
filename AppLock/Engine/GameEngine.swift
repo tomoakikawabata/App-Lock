@@ -24,6 +24,7 @@ final class GameEngine: ObservableObject {
     @Published var state: GameState
     @Published var activeSession: ActiveSession?
     @Published var pendingReward: SessionReward?
+    @Published var pendingWakeReward: WakeReward?
     @Published var isAuthorized: Bool
 
     private let screenTime = ScreenTimeService.shared

@@ -20,6 +20,11 @@ struct SettingsView: View {
                             Text(goalLabel(minutes)).tag(minutes)
                         }
                     }
+                    DatePicker(
+                        "起床目標時刻",
+                        selection: wakeGoalBinding,
+                        displayedComponents: .hourAndMinute
+                    )
                 }
 
                 Section("相棒") {
@@ -57,6 +62,19 @@ struct SettingsView: View {
             }
             .onAppear { petName = game.state.petName }
         }
+    }
+
+    private var wakeGoalBinding: Binding<Date> {
+        Binding(
+            get: {
+                let goal = game.state.wakeGoalMinutes
+                return Calendar.current.date(bySettingHour: goal / 60, minute: goal % 60, second: 0, of: Date()) ?? Date()
+            },
+            set: { date in
+                let comps = Calendar.current.dateComponents([.hour, .minute], from: date)
+                game.updateWakeGoal(minutes: (comps.hour ?? 7) * 60 + (comps.minute ?? 0))
+            }
+        )
     }
 
     private func goalLabel(_ minutes: Int) -> String {

@@ -47,6 +47,26 @@ enum BadgeCatalog {
         Badge(id: "level_20", emoji: "✨", title: "伝説の集中家",
               description: "レベル20に到達",
               isEarned: { $0.level >= 20 }),
+
+        // 起床記録のバッジ
+        Badge(id: "wake_first", emoji: "🌅", title: "はじめての朝",
+              description: "初めて起床時間を記録する",
+              isEarned: { !$0.wakeTimeByDay.isEmpty }),
+        Badge(id: "wake_streak_3", emoji: "🐓", title: "早起きニワトリ",
+              description: "3日連続で起床時間を記録",
+              isEarned: { $0.bestWakeStreak >= 3 }),
+        Badge(id: "wake_streak_7", emoji: "⏰", title: "目覚ましいらず",
+              description: "7日連続で起床時間を記録",
+              isEarned: { $0.bestWakeStreak >= 7 }),
+        Badge(id: "wake_streak_30", emoji: "🌞", title: "朝型人間",
+              description: "30日連続で起床時間を記録",
+              isEarned: { $0.bestWakeStreak >= 30 }),
+        Badge(id: "wake_goal_10", emoji: "🌤️", title: "早起きは三文の徳",
+              description: "目標時刻までに起きた日が10日に到達",
+              isEarned: { $0.wakeGoalAchievedDays >= 10 }),
+        Badge(id: "wake_goal_50", emoji: "🌄", title: "ご来光マスター",
+              description: "目標時刻までに起きた日が50日に到達",
+              isEarned: { $0.wakeGoalAchievedDays >= 50 }),
     ]
 
     /// まだ持っていないもののうち、条件を満たしたバッジを返す。
